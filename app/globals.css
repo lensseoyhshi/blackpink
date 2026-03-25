@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bp-theme: dark;
+  --background: #0b0b10;
+  --foreground: #f6f7fb;
+  --bp-pink: #ff4fd8;
+  --bp-pink-2: #ff7bdc;
+  --bp-purple: #8b5dff;
+  --bp-card: #141427;
+  --bp-card-2: #1a1a33;
+  --bp-border: color-mix(in oklab, var(--foreground) 14%, transparent);
+  --bp-muted: color-mix(in oklab, var(--foreground) 70%, transparent);
+  --bp-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --bp-bg-base-1: #0b0b10;
+  --bp-bg-base-2: #07070c;
+}
+
+html[data-theme="light"] {
+  --bp-theme: light;
+  --background: #fbfbff;
+  --foreground: #151520;
+  --bp-card: #ffffff;
+  --bp-card-2: #f3f4ff;
+  --bp-border: color-mix(in oklab, var(--foreground) 14%, transparent);
+  --bp-muted: color-mix(in oklab, var(--foreground) 65%, transparent);
+  --bp-shadow-card: 0 16px 40px rgba(18, 18, 26, 0.14);
+  --bp-bg-base-1: #fbfbff;
+  --bp-bg-base-2: #f6f6ff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--bp-pink);
+  --color-accent2: var(--bp-pink-2);
+  --color-card: var(--bp-card);
+  --color-border: var(--bp-border);
+  --color-muted: var(--bp-muted);
+  --radius-card: 18px;
+  --shadow-card: var(--bp-shadow-card);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
+  background:
+    radial-gradient(
+      1000px 640px at 16% -10%,
+      color-mix(in oklab, var(--bp-pink) 34%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      1000px 640px at 82% -20%,
+      color-mix(in oklab, var(--bp-pink-2) 28%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      900px 600px at 60% 120%,
+      color-mix(in oklab, var(--bp-purple) 20%, transparent),
+      transparent 68%
+    ),
+    linear-gradient(180deg, var(--bp-bg-base-1) 0%, var(--bp-bg-base-2) 100%);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  background-attachment: fixed;
 }
+
+::selection {
+  background: color-mix(in oklab, var(--bp-pink) 35%, transparent);
+} 
